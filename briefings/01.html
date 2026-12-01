@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}</style>
+<title>사회연대경제 현장 브리핑 1호</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+  /* Layout: navy masthead (issue/period) → one-page summary sheet set apart like a printed insert → long-form report in a single reading column with a part index → meaning & lessons → checks & sources */
+  :root {
+    --ink: #17213d;          /* body text, navy-black */
+    --ink-soft: #55607a;     /* secondary text */
+    --paper: #f7f8fb;        /* page ground, faint blue-grey */
+    --sheet: #ffffff;        /* summary sheet + tables */
+    --rule: #d9dee9;         /* hairlines */
+    --navy: #1c2b55;         /* masthead */
+    --navy-2: #2f4a8a;
+    --mark: #f2c14e;         /* highlighter yellow, used sparingly */
+    --mark-bg: #fff6dc;
+    --up: #1f7a52; --down: #b3261e; --warn: #9a6400;
+    --font-display: "Noto Serif KR", "Nanum Myeongjo", Georgia, serif;
+    --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --ink: #e7eaf3; --ink-soft: #a5adc2; --paper: #11162a; --sheet: #1a2138; --rule: #2e3755;
+    --navy: #0f1833; --navy-2: #22386f; --mark: #e0b23f; --mark-bg: #3a3214;
+    --up: #5cc493; --down: #f08a80; --warn: #e3b25a; color-scheme: dark; } }
+  :root[data-theme="dark"] {
+    --ink: #e7eaf3; --ink-soft: #a5adc2; --paper: #11162a; --sheet: #1a2138; --rule: #2e3755;
+    --navy: #0f1833; --navy-2: #22386f; --mark: #e0b23f; --mark-bg: #3a3214;
+    --up: #5cc493; --down: #f08a80; --warn: #e3b25a; color-scheme: dark; }
+
+  body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.75; }
+  a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  a:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
+
+  .wrap { max-width: 46rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+  .mast { background: linear-gradient(125deg, var(--navy), var(--navy-2)); color: #fff; margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 2.6rem); padding-bottom: 2.4rem; }
+  .mast .wrap { display: flex; flex-direction: column; gap: .6rem; }
+  .issue { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .8rem; letter-spacing: .06em; color: rgba(255,255,255,.78); margin: 0; }
+  .issue b { color: #fff; font-weight: 600; }
+  .mast h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.7rem, 4.6vw, 2.5rem); line-height: 1.3; margin: 0; text-wrap: balance; }
+  .mast .thesis { font-size: 1.05rem; color: rgba(255,255,255,.9); margin: .2rem 0 0; max-width: 40rem; }
+  .mast .thesis mark { background: none; color: #fff; box-shadow: inset 0 -.45em 0 rgba(242,193,78,.55); }
+
+  .index { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.6rem 0 0; padding: 0; list-style: none; font-size: .85rem; }
+  .index a { display: inline-block; padding: .25rem .75rem; border: 1px solid var(--rule); border-radius: 999px; text-decoration: none; background: var(--sheet); }
+  .index a:hover { border-color: var(--ink-soft); }
+
+  main { display: flex; flex-direction: column; gap: 3rem; padding-block: 1.4rem 4rem; }
+  .part-label { font-size: .78rem; letter-spacing: .12em; color: var(--ink-soft); font-weight: 600; margin: 0 0 .3rem; }
+  h2 { font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; line-height: 1.35; margin: 0 0 1rem; text-wrap: balance; }
+  h3 { font-size: 1.12rem; font-weight: 600; margin: 2rem 0 .6rem; line-height: 1.45; text-wrap: balance; }
+  h4 { font-size: .95rem; font-weight: 600; margin: 1.2rem 0 .3rem; color: var(--ink); }
+  p { margin: 0 0 .9rem; }
+  ul, ol { margin: 0 0 1rem; padding-left: 1.3rem; }
+  li { margin-bottom: .35rem; }
+
+  .sheet { background: var(--sheet); border: 1px solid var(--rule); border-top: 4px solid var(--mark); border-radius: 6px; padding: 1.6rem clamp(1rem, 3vw, 2rem) 1.8rem; box-shadow: 0 1px 0 var(--rule); }
+  .one-line { background: var(--mark-bg); border-radius: 4px; padding: .9rem 1rem; margin: 0 0 1.4rem; font-size: 1.02rem; }
+  .one-line strong { font-weight: 600; }
+  .trends { list-style: none; padding: 0; margin: 0 0 1.4rem; display: flex; flex-direction: column; gap: .9rem; }
+  .trends li { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: .8rem; margin: 0; padding-bottom: .9rem; border-bottom: 1px solid var(--rule); }
+  .trends li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .trends .tag { font-size: .78rem; font-weight: 600; color: var(--ink-soft); letter-spacing: .04em; padding-top: .2rem; }
+  .trends p { margin: 0; }
+  .trends b { font-weight: 600; }
+  @media (max-width: 480px) { .trends li { grid-template-columns: minmax(0, 1fr); gap: .1rem; } }
+
+  .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; margin: 0 0 1.4rem; }
+  .num { background: var(--sheet); padding: .9rem 1rem; display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
+  .num .v { font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.25; }
+  .num .k { font-size: .86rem; line-height: 1.5; }
+  .num .s { font-size: .74rem; color: var(--ink-soft); }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.4rem; }
+  .checks { list-style: none; padding: 0; margin: 0; }
+  .checks li { position: relative; padding-left: 1.7rem; margin-bottom: .55rem; font-size: .95rem; line-height: 1.6; }
+  .checks li::before { content: ""; position: absolute; left: 0; top: .32rem; width: 1rem; height: 1rem; border: 1.5px solid var(--ink-soft); border-radius: 3px; }
+  .watch li { font-size: .95rem; line-height: 1.6; }
+  .sheet h3:first-child { margin-top: 0; }
+  .sheet h3 { font-size: 1rem; margin-top: 1.4rem; }
+
+  .report section + section { margin-top: 2.6rem; }
+  .report h3 { margin-top: 0; display: flex; gap: .6rem; align-items: baseline; }
+  .report h3 .n { font-family: var(--font-display); color: var(--ink-soft); font-size: .95rem; font-variant-numeric: tabular-nums; }
+  .why { border-left: 3px solid var(--mark); background: var(--mark-bg); padding: .7rem 1rem; border-radius: 0 4px 4px 0; margin: .6rem 0 0; font-size: .95rem; }
+  .why b { font-weight: 600; }
+  .flag { font-size: .88rem; color: var(--warn); }
+
+  .tablewrap { overflow-x: auto; margin: .4rem 0 1rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--sheet); }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; line-height: 1.55; }
+  th, td { text-align: left; vertical-align: top; padding: .65rem .8rem; border-bottom: 1px solid var(--rule); }
+  th { font-weight: 600; font-size: .8rem; color: var(--ink-soft); background: color-mix(in srgb, var(--paper) 60%, var(--sheet)); white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  .cut { color: var(--down); } .keep { color: var(--up); }
+
+  .meaning { display: flex; flex-direction: column; gap: 1.1rem; margin: 0 0 2rem; padding: 0; list-style: none; counter-reset: m; }
+  .meaning li { counter-increment: m; display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .6rem; margin: 0; }
+  .meaning li::before { content: counter(m); font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--mark); line-height: 1.3; }
+  .meaning strong { display: block; font-size: 1.05rem; font-weight: 600; margin-bottom: .2rem; line-height: 1.5; }
+  .meaning p { margin: 0; color: var(--ink); }
+
+  .lessons { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: .9rem; margin: 0; padding: 0; list-style: none; }
+  .lessons li { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.1rem; margin: 0; font-size: .93rem; line-height: 1.6; }
+  .lessons b { display: block; font-size: 1rem; font-weight: 600; margin-bottom: .25rem; }
+
+  .fine { font-size: .9rem; color: var(--ink-soft); }
+  .fine li { margin-bottom: .4rem; }
+  .sources { font-size: .86rem; line-height: 1.7; }
+  .sources dt { font-weight: 600; margin-top: .6rem; color: var(--ink); }
+  .sources dd { margin: 0; color: var(--ink-soft); }
+  footer { border-top: 1px solid var(--rule); padding-block: 1.4rem 2.4rem; font-size: .82rem; color: var(--ink-soft); }
+</style>
+
+<header class="mast">
+  <div class="wrap">
+    <p class="issue"><span><b>사회연대경제 현장 브리핑</b> 제1호</span><span>대상 기간 2026.11.24(화) ~ 11.30(월)</span><span>발행 2026.12.1(화)</span></p>
+    <h1>법은 생겼지만, 돈과 조직은 아직이다</h1>
+    <p class="thesis">기본법 시행을 석 달 앞두고 정부는 금융과 공공구매로 판을 키우겠다고 밝혔다. 같은 주 국회에서는 사회연대경제 예산이 깎이고, 일부 광역지자체는 전담조직을 줄이고 있다. <mark>제도화가 곧 자원 확보는 아니라는 점</mark>이 이번 주의 결론이다.</p>
+    <ul class="index" aria-label="목차">
+      <li><a href="../index.html">← 대시보드</a></li>
+      <li><a href="#summary">Part 1 요약본</a></li>
+      <li><a href="#report">Part 2 상세 보고서</a></li>
+      <li><a href="#lessons">Part 3 의미와 교훈</a></li>
+      <li><a href="#checks">확인 필요 · 출처</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+
+  <section id="summary" aria-labelledby="h-summary">
+    <p class="part-label">PART 1</p>
+    <h2 id="h-summary">요약본: 한 장으로 보는 이번 주</h2>
+    <div class="sheet">
+      <p class="one-line"><strong>이번 주를 한 문장으로.</strong> 정부는 "펀드·의무구매로 시장을 열겠다"고 했고, 국회는 "성과 검증부터"라며 예산을 깎고 있다. 현장은 그 사이에서 <strong>성과를 숫자로 증명해야 하는 시기</strong>에 들어섰다.</p>
+
+      <h3>핵심 동향 5가지</h3>
+      <ul class="trends">
+        <li><span class="tag">정부</span><p><b>11/27 박람회 개막식에서 총리가 2027년 사회연대금융 전담기관 지정, 500억 원 이상 전용 펀드, 의무구매제 도입을 예고했다.</b> 목표는 GDP 비중 0.8%에서 7%(2030년).</p></li>
+        <li><span class="tag">예산</span><p><b>2027년 정부안 약 3,498억 원 가운데 협동조합·사회적기업·청년 일경험·사회연대금융이 감액 대상에 올랐다.</b> 국회 심사에서 협동조합 100억 원, 사회적기업 약 110억 원이 깎였다는 현장 성명이 나왔다.</p></li>
+        <li><span class="tag">법령</span><p><b>기본법이 시행령에 넘긴 사항은 약 30개.</b> 정부는 11월 실무안, 입법예고, 법제처 심사를 거쳐 3월 16일 동시 시행을 목표로 한다. 입법예고는 아직 나오지 않았다.</p></li>
+        <li><span class="tag">지역</span><p><b>시행 후 모든 시·도는 지원센터를 둬야 한다.</b> 그러나 광역 전담조직을 정비한 곳은 5곳뿐이고, 경기도는 관련 국 폐지를 추진 중이라는 보도가 있다.</p></li>
+        <li><span class="tag">소셜벤처</span><p><b>11/24 사회적 금융 써밋은 '지역에서 만들어가는 리얼 임팩트'를 다뤘다.</b> 12/3 소셜벤처 글로벌 임팩트 포럼은 소셜벤처와 ODA(공적개발원조) 연계를 논의한다.</p></li>
+      </ul>
+
+      <h3>숫자로 본 이번 주</h3>
+      <div class="nums">
+        <div class="num"><span class="v">500억 원+</span><span class="k">2027년 조성할 사회연대금융 전용 펀드</span><span class="s">총리 박람회 축사</span></div>
+        <div class="num"><span class="v">0.8% → 7%</span><span class="k">GDP 대비 비중 목표 (2030년). 고용은 1.8% → 6%</span><span class="s">총리 박람회 축사</span></div>
+        <div class="num"><span class="v">304개</span><span class="k">제8회 박람회 참여 기업·조직</span><span class="s">이로운넷 현장 기사</span></div>
+        <div class="num"><span class="v">3,498억 원</span><span class="k">2027년 정부안 사회연대경제 예산 총액</span><span class="s">업계 분석, 이로운넷</span></div>
+        <div class="num"><span class="v">413억 원</span><span class="k">정부안 사회연대금융 관련 예산 (감액 논쟁 대상)</span><span class="s">이로운넷</span></div>
+        <div class="num"><span class="v">156억 · 27억 원</span><span class="k">전액 삭감 요구: 청년 일경험 · 통합플랫폼</span><span class="s">국민의힘 100대 문제사업</span></div>
+        <div class="num"><span class="v">약 30개</span><span class="k">기본법이 시행령에 위임한 사항</span><span class="s">서플</span></div>
+        <div class="num"><span class="v">5곳</span><span class="k">광역 전담조직 정비 지자체 (부산·대구·인천·전남광주·충남)</span><span class="s">서플</span></div>
+      </div>
+
+      <div class="two">
+        <div>
+          <h3>이번 주 실무자 체크리스트</h3>
+          <ul class="checks">
+            <li>우리 조직이 받는 2027년 국고 사업이 감액 대상인지 확인하고, 사업계획에 감액 시나리오를 넣는다.</li>
+            <li>의무구매제에 대비해 공공기관 납품 실적, 인증서, 제품·서비스 소개서를 한 묶음으로 정리한다.</li>
+            <li>시행령 입법예고 때 의견을 낼 연합회·협의회 창구를 확인한다.</li>
+            <li>우리 지역 광역센터와 시·도 담당 부서가 바뀌는지 확인한다.</li>
+            <li>대시보드의 마감 임박 목록에서 12월 첫 주 마감 건을 확인한다.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>다음 주 관전 포인트</h3>
+          <ul class="watch">
+            <li><b>12/2 예산 처리 시한:</b> 사회연대경제 감액이 최종 확정안에 반영되는지</li>
+            <li><b>시행령 입법예고:</b> 기업 범위와 공공기관 우선구매 비율이 어떻게 정해지는지</li>
+            <li><b>12/3 소셜벤처 글로벌 임팩트 포럼</b> (헤이그라운드 성수시작점, 벤처기업협회 누리집에서 신청)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="report" class="report" aria-labelledby="h-report">
+    <p class="part-label">PART 2</p>
+    <h2 id="h-report">상세 보고서</h2>
+    <p class="fine">주제마다 "무슨 일이 있었나 → 배경 → 쟁점 → 왜 중요한가" 순서로 정리했다.</p>
+
+    <section aria-labelledby="r1">
+      <h3 id="r1"><span class="n">1</span>정부의 메시지: 금융과 공공시장으로 판을 키운다</h3>
+      <h4>무슨 일이 있었나</h4>
+      <p>11월 27일 고양 킨텍스에서 제8회 대한민국 사회연대경제박람회(11/27~29)가 개막했다. 기본법 제정 후 첫 박람회로, 행정안전부·고용노동부·보건복지부·중소벤처기업부 등 37개 기관이 함께 열었고 전국 304개 기업·조직이 참여했다. 한성숙 국무총리는 개막식 축사에서 다음을 예고했다.</p>
+      <ul>
+        <li>2027년 사회연대금융 <b>전담기관 지정</b>, 정부 출연과 민간 투자로 <b>500억 원 이상 전용 펀드</b> 조성</li>
+        <li>중앙정부·지방정부·공공기관에 <b>의무구매제도 도입</b>, 이행 실적 점검</li>
+        <li>공공서비스 위탁 때 사회연대경제기업 우선 고려, 수의계약 요건 정비</li>
+        <li>취득세·재산세 감면 확대</li>
+        <li>목표: 2030년까지 GDP 비중 0.8% → 7%, 고용 비중 1.8% → 6%</li>
+      </ul>
+      <h4>배경</h4>
+      <p>6월 30일 국무회의에서 20개 부처 합동 '사회연대경제 발전 종합계획'(돌봄·주거·에너지·농어촌 4대 분야)이 나왔고, 8월 20일 기본법이 국회를 통과했다. 이번 발표는 그 계획을 시행 직전에 다시 확인하고 금융·구매 수단을 구체화한 것이다. 제주도는 대통령 표창을 받았고, 2027년 제9회 박람회를 연다.</p>
+      <p class="flag">쟁점: 목표 수치가 보도마다 다르다. 6월 종합계획 보도는 "2035년 GDP·고용 10%", 이번 발표는 "2030년 GDP 7%"다.</p>
+      <p class="why"><b>왜 중요한가.</b> 의무구매제는 보조금이 아니라 '시장'을 여는 정책이다. 준비된 기업은 안정적인 매출 경로를 얻지만, 납품 역량이 없는 조직에는 혜택이 돌아가지 않는다.</p>
+    </section>
+
+    <section aria-labelledby="r2">
+      <h3 id="r2"><span class="n">2</span>기본법 하위법령: 남은 석 달의 시간표</h3>
+      <ul>
+        <li><b>시행일:</b> 2027년 3월 16일. 시행령·시행규칙도 같은 날 시행할 계획이다.</li>
+        <li><b>위임 사항:</b> 사회연대경제기업의 범위, 중개기관 지정 기준, 공공기관 우선구매 비율 등 약 30개.</li>
+        <li><b>절차:</b> 11월 실무안 → 입법예고 → 규제심사·관계부처 협의 → 법제처 심사. 행안부 담당 과장은 "11월까지 실무안이 나와야 입법예고가 원활하다"고 밝혔다. 11월 말 현재 입법예고 공고는 확인되지 않았다.</li>
+        <li><b>현장 요구:</b> 대통령 소속 사회연대경제발전위원회의 5년 일몰 규정 삭제, 사무처의 민간 전문가 비율 명시. 기본소득당도 실무안에 현장 의견을 반영하겠다고 밝혔다.</li>
+        <li><b>지원센터 의무화:</b> 시행 후 모든 시·도는 지원센터를 둬야 한다.</li>
+      </ul>
+      <p class="why"><b>왜 중요한가.</b> "누가 사회연대경제기업인가"와 "공공기관이 얼마나 사야 하는가"가 시행령에서 정해진다. 우리 조직이 지원 대상에 드는지, 공공시장이 얼마나 열리는지가 이 단계에서 결정된다.</p>
+    </section>
+
+    <section aria-labelledby="r3">
+      <h3 id="r3"><span class="n">3</span>2027년 예산 공방</h3>
+      <h4>정부안</h4>
+      <p>업계 분석으로 사회연대경제 예산은 총 약 3,498억 원이다. 행안부는 추진체계 구축(신규 449억 원)과 통합 플랫폼 구축(신규 27억 원)을 편성했고, 협동조합 활성화 사업은 약 818억 원 규모다. 사회연대금융 관련 예산은 413억 원이다.</p>
+      <h4>감액 요구와 국회 심사</h4>
+      <p>국민의힘은 11월 4일 '2027년도 예산안 100대 문제사업'에서 협동조합 활성화, 추진체계 구축, 통합플랫폼, 청년 일경험 시범사업, 사회적기업 지원을 감액 대상으로 지목했고, 통합플랫폼(27억 원)과 청년 일경험(156억 원)은 전액 삭감을 요구했다. 이소희 의원은 협동조합 등 897곳에 청년 인건비를 지원하는 청년 일경험 사업을 "우리끼리 인건비 예산"이라고 비판했다.</p>
+      <p>충남사회연대경제는 11월 27일 성명에서 국회 심사 과정에서 협동조합 활성화 100억 원, 사회적기업 지원 약 110억 원이 감액됐다며 철회를 촉구했다. 지역 사회연대금융 중개기관 '아름'도 사회연대금융 예산 삭감 철회를 요구했다.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>사업</th><th>감액 측 논리</th><th>유지 측 논리</th></tr></thead>
+          <tbody>
+            <tr><td>사회연대금융</td><td class="cut">민간자본 참여 규모와 기존 정책금융과의 차별성이 검증되지 않았다</td><td class="keep">지역의 자조 금융을 꺾는 일이며, 기본법 시행에 필요한 기반이다</td></tr>
+            <tr><td>청년 일경험</td><td class="cut">사실상 사회연대경제 조직의 인건비 지원이다</td><td class="keep">청년 일자리와 조직 역량을 함께 키우는 사업이다</td></tr>
+            <tr><td>협동조합·사회적기업</td><td class="cut">성과 검증이 필요하다</td><td class="keep">시행 첫해에 정책 기반이 무너진다</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="flag">주의: 협동조합 활성화 감액 요구액은 보도마다 682억 원 / 819억 원으로 다르다. 최종 금액은 국회 확정안으로 확인해야 한다.</p>
+      <p class="why"><b>왜 중요한가.</b> 감액 논리의 공통분모는 이념보다 "성과 검증 부족"과 "중복"이다. 현장이 숫자로 답하지 못하면 같은 논쟁이 매년 반복된다.</p>
+    </section>
+
+    <section aria-labelledby="r4">
+      <h3 id="r4"><span class="n">4</span>사회연대금융: 기대와 견제가 동시에</h3>
+      <ul>
+        <li><b>정부:</b> 2027년 전담기관 지정, 500억 원 이상 전용 펀드. 금융위원회는 2026년 제1차 사회연대금융협의회를 열었다.</li>
+        <li><b>민간:</b> 11월 24일 노무현시민센터에서 '2026 사회적 금융 써밋'(지역에서 만들어가는 리얼 임팩트)이 열렸다. 한국사회가치연대기금·한국사회연대경제·사회적금융포럼이 공동 주최하고 행안부·은행연합회·신협중앙회 등이 후원했다. 하승창 한국사회가치연대기금 이사장은 지역 소멸 대응에 사회적 금융이 기반이 될 수 있다고 강조했다.</li>
+        <li><b>국회:</b> 사회연대금융 예산 413억 원이 감액 논쟁 대상이다.</li>
+      </ul>
+      <p class="why"><b>왜 중요한가.</b> 정부는 "판을 키우겠다", 국회 일부는 "검증부터"라는 입장이다. 펀드가 어떤 조건으로 누구에게 돈을 내줄지는 전담기관 지정과 시행령에서 정해진다.</p>
+    </section>
+
+    <section aria-labelledby="r5">
+      <h3 id="r5"><span class="n">5</span>지역 생태계: 센터는 의무화, 조직은 제각각</h3>
+      <ul>
+        <li><b>광역센터 협의회:</b> 10월 창립한 전국광역시도사회연대경제지원센터협의회가 11월 27일 박람회에서 창립 기념 컨퍼런스를 열었다.</li>
+        <li><b>광역 전담조직:</b> 민선9기 출범 후 16개 광역 중 부산·대구·인천·전남광주·충남 5곳이 전담조직을 정비했고, 이 중 4곳은 신설·강화했다. 경기도는 사회혁신경제국 폐지를 추진 중이라는 보도가 있다.</li>
+        <li><b>지역 성과공유:</b> 울산은 11월 25일 성과공유회를 열었고, 진흥원이 2027년 지원사업 방향을 안내했다.</li>
+      </ul>
+      <p class="why"><b>왜 중요한가.</b> 같은 법 아래에서도 시·도의 의지와 조직에 따라 지원 환경이 크게 달라질 수 있다. 내 지역 행정 체계의 변화가 곧 내 조직의 지원 환경이다.</p>
+    </section>
+
+    <section aria-labelledby="r6">
+      <h3 id="r6"><span class="n">6</span>소셜벤처 · 임팩트투자 · 액셀러레이터</h3>
+      <ul>
+        <li><b>2026 소셜벤처 글로벌 임팩트 포럼</b>(12/3, 헤이그라운드 성수시작점): 벤처기업 주간(12/1~4)의 주요 행사. 중기부 주최, 벤처기업협회·기술보증기금·임팩트얼라이언스 공동 주관. 슬로건 'Impact to Global', MYSC 김정태 대표 기조발표, 코이카·임팩트 투자자 패널.</li>
+        <li>11월 초 소셜벤처 9곳이 벤처기업협회 프로그램을 통해 민간 투자유치 IR에 나섰다.</li>
+        <li>이번 주에 열린 소셜벤처 전용 데모데이는 확인되지 않았다.</li>
+      </ul>
+      <p class="why"><b>왜 중요한가.</b> ODA 연계는 국내 공공시장 밖의 새 판로다. 해외 사회문제를 다루는 기술·모델을 가진 조직에는 다음 해 사업계획에 넣어 볼 만한 경로다.</p>
+    </section>
+
+    <section aria-labelledby="r7">
+      <h3 id="r7"><span class="n">7</span>자활 <span class="fine">(참고: 대상 기간 직전)</span></h3>
+      <p>보건복지부는 11월 17일 자활사업 30주년 박람회를 열고 자활성공률을 높이기 위한 맞춤형 지원체계 개편을 논의했다. 참여자는 2026년 약 7만 2천 명이다. 예산 분석에서는 복지부에 사회연대경제 독자 예산이 없다는 지적과 함께 자활기업 중장기 육성계획이 필요하다는 의견이 나왔다.</p>
+    </section>
+  </section>
+
+  <section id="lessons" aria-labelledby="h-lessons">
+    <p class="part-label">PART 3</p>
+    <h2 id="h-lessons">의미와 교훈</h2>
+    <h3>이번 주가 말해 주는 것</h3>
+    <ol class="meaning">
+      <li><div><strong>제도화가 곧 자원 확보는 아니다.</strong><p>13년 만에 기본법이 생겼지만 시행 첫해 예산은 국회에서 깎이고, 일부 지자체는 조직을 줄인다. 법은 "할 수 있다"를 정할 뿐 "얼마를 쓴다"를 보장하지 않는다. 예산과 조직은 해마다 다시 설득해야 한다.</p></div></li>
+      <li><div><strong>정책의 언어가 '지원'에서 '시장과 금융'으로 옮겨 가고 있다.</strong><p>의무구매, 전용 펀드, 투자유치, ODA 연계처럼 이번 주 키워드는 보조금보다 거래와 투자에 가깝다. 지원을 받는 역량보다 공공기관과 투자자에게 파는 역량이 중요해진다.</p></div></li>
+      <li><div><strong>반대 논리의 핵심은 "성과가 검증되지 않았다"이다.</strong><p>감액 요구의 공통 사유는 이념보다 검증 부족과 중복이다. 현장이 성과를 숫자로 보여 주지 못하면 같은 논쟁이 되풀이된다.</p></div></li>
+      <li><div><strong>지역 격차가 새 쟁점이 된다.</strong><p>센터 설치는 의무지만 지자체의 의지는 제각각이다. 같은 법 아래에서도 지역마다 다른 지원 환경이 만들어질 수 있다.</p></div></li>
+    </ol>
+
+    <h3>현장 실무자를 위한 교훈</h3>
+    <ul class="lessons">
+      <li><b>성과를 숫자로 남긴다</b>고용 인원, 취약계층 비율, 매출, 지역 재투자액처럼 외부에 바로 보여 줄 지표를 연말 결산 때 함께 정리한다. 예산 논쟁에서 가장 강한 근거는 현장 데이터다.</li>
+      <li><b>공공시장에 들어갈 준비를 지금 한다</b>의무구매제가 생겨도 준비된 기업만 혜택을 본다. 납품 실적, 인증, 가격표, 품질 증빙을 미리 갖춘다.</li>
+      <li><b>시행령 의견수렴에 목소리를 낸다</b>기업 범위와 우선구매 비율은 입법예고 기간에 바뀔 수 있다. 연합회·협의회를 통해 의견을 모은다.</li>
+      <li><b>금융을 성장 도구로 검토한다</b>전용 펀드와 중개기관이 생기면 보조금 밖의 자금 경로가 열린다. 우리 사업에 맞는 투자·융자 구조를 미리 그려 본다.</li>
+      <li><b>한 가지 재원에 기대지 않는다</b>국고 감액이 현실화될 수 있으므로 지자체, 민간 재단, 공공구매, 투자로 재원을 나눠 둔다.</li>
+    </ul>
+  </section>
+
+  <section id="checks" aria-labelledby="h-checks">
+    <p class="part-label">확인 필요 · 출처</p>
+    <h2 id="h-checks">확인이 더 필요한 내용</h2>
+    <ul class="fine">
+      <li>GDP 비중 목표: 이번 발표는 "2030년 7%", 6월 종합계획 보도는 "2035년 10%". 정부 공식 자료로 확인이 필요하다.</li>
+      <li>협동조합 활성화 감액 요구액: 보도마다 682억 원 / 819억 원으로 다르다.</li>
+      <li>국회 심사 감액(협동조합 100억 원, 사회적기업 약 110억 원)은 충남사회연대경제 성명 기준이며 최종 확정안이 아니다.</li>
+      <li>광역센터협의회 창립 시점(10월 창립, 11/27 기념 컨퍼런스)은 기사마다 표현이 다르다.</li>
+      <li>경기도 사회혁신경제국 폐지는 '추진 중'이라는 보도 단계다.</li>
+    </ul>
+    <h3>출처</h3>
+    <dl class="sources">
+      <dt>총리 박람회 발언</dt>
+      <dd><a href="https://www.segye.com/newsView/20261127509468">세계일보</a> · <a href="https://www.eroun.net/news/articleView.html?idxno=96803">이로운넷</a> · <a href="https://futurechosun.com/archives/167909">더나은미래</a> · <a href="https://www.news1.kr/politics/president/6368511">뉴스1</a></dd>
+      <dt>박람회 현장 · 제주 표창</dt>
+      <dd><a href="https://www.eroun.net/news/articleView.html?idxno=96804">이로운넷 르포</a> · <a href="https://www.fnnews.com/news/202611291320272696">파이낸셜뉴스</a></dd>
+      <dt>기본법 · 하위법령</dt>
+      <dd><a href="https://futurechosun.com/archives/158127">더나은미래</a> · <a href="https://www.eroun.net/news/articleView.html?idxno=94800">이로운넷</a> · <a href="https://supple.kr/news/cmunp9eve00giugydy4qtsox9">서플</a> · <a href="https://www.ksw-news.com/news/articleView.html?idxno=3050389">한국사회복지저널</a> · <a href="https://supple.kr/news/cmx2n4wbhtyxmkwp89gk2a2od">서플: 지원센터 의무화</a></dd>
+      <dt>예산</dt>
+      <dd><a href="https://www.eroun.net/news/articleView.html?idxno=94807">이로운넷 예산 분석</a> · <a href="https://www.eroun.net/news/articleView.html?idxno=94959">이로운넷 감액 반발</a> · <a href="https://www.eroun.net/news/articleView.html?idxno=95210">이로운넷 아름</a> · <a href="https://view.asiae.co.kr/article/2026110517453134540">아시아경제</a> · <a href="https://www.mobickeconomy.com/news/articleView.html?idxno=39653">모빅경제 충남 성명</a> · <a href="https://www.segye.com/newsView/20260902508325">세계일보 행안부 예산</a></dd>
+      <dt>사회연대금융</dt>
+      <dd><a href="https://futurechosun.com/?p=144165">더나은미래 사회적 금융 써밋</a></dd>
+      <dt>지역 조직</dt>
+      <dd><a href="https://supple.kr/news/cmvn08tut001jpvs9zfe4uv9v">서플 광역 조직</a> · <a href="https://www.eroun.net/news/articleView.html?idxno=96629">이로운넷 울산</a></dd>
+      <dt>소셜벤처</dt>
+      <dd><a href="https://wowtale.net/2026/11/23/268476/">와우테일</a> · <a href="https://www.asiatoday.co.kr/kn/view.php?key=20261123010008567">아시아투데이</a> · <a href="https://www.fnnews.com/news/202611102138080055">파이낸셜뉴스</a></dd>
+      <dt>자활</dt>
+      <dd><a href="https://m.korea.kr/briefing/pressReleaseView.do?newsId=156789562">정책브리핑</a> · <a href="https://www.senews.kr/42740">사회적경제신문</a></dd>
+    </dl>
+  </section>
+
+</main>
+</div>
+<footer><div class="wrap">사회연대경제 현장 브리핑은 공개 보도와 기관 자료를 바탕으로 매주 월요일 정리합니다. 수치와 일정은 각 출처 원문을 기준으로 하며, 해석과 교훈은 Part 3에만 담았습니다.</div></footer>
+
+</html>
