@@ -72,8 +72,9 @@
   .chart .tick line { stroke: var(--grid); } .chart .domain { stroke: var(--line); }
   .tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(0,0,0,.14); border-radius: 8px; padding: .4rem .65rem; font-size: .8rem; line-height: 1.5; max-width: 18rem; z-index: 3; }
 
-  .donut-wrap { display: grid; grid-template-columns: minmax(0, 10.5rem) minmax(0, 1fr); gap: 1rem; align-items: center; }
-  @media (max-width: 420px) { .donut-wrap { grid-template-columns: minmax(0, 1fr); } }
+  .donut-wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; align-items: center; }
+  .donut-wrap #donut { max-width: 12rem; justify-self: center; width: 100%; }
+  .klist span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .klist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .3rem; }
   .klist li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: .5rem; align-items: center; cursor: pointer; border-radius: 4px; padding: 1px 2px; }
   .klist li:hover { background: var(--bg); }
